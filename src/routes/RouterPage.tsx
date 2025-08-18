@@ -15,6 +15,7 @@ import ForgotPassword from "../features/Auth/ForgotPassword";
 import PasswordResetRequested from "../features/Auth/passwordResetRequested";
 import TwoFactorAuthentication from "../features/Auth/twoFactorAuthentication";
 import ChangePassword from "../features/Auth/ChangePassword";
+import ClientLists from "../features/Clients/clientLists";
 
 const RouterPage: RouterType[] = [
   {
@@ -32,6 +33,11 @@ const RouterPage: RouterType[] = [
     id: "company",
     path: "/company",
     element: Company,
+  },
+  {
+    id: "clients",
+    path: "/clients",
+    element: ClientLists,
   },
   {
     id: "company-setup",
