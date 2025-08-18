@@ -1,17 +1,17 @@
 import React from "react";
+import { Table, TableBody, TableHead } from "@mui/material";
+import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  Chip,
-  IconButton,
-  Checkbox,
-} from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+  StyledTableContainer,
+  StyledTableHeaderRow,
+  StyledTableBodyRow,
+  StyledHeaderTableCell,
+  StyledBodyTableCell,
+  StyledActionTableCell,
+  StyledTableCheckbox,
+  StyledStatusChip,
+  StyledActionIconButton,
+} from "./ClientListComponentStyle";
 
 export interface ClientData {
   id: string;
@@ -44,119 +44,62 @@ const ClientTable: React.FC<ClientTableProps> = ({
     selectedClients.length > 0 && selectedClients.length < clients.length;
 
   return (
-    <TableContainer
-      component={Paper}
-      sx={{
-        boxShadow: "none",
-        border: "1px solid #e0e0e0",
-        borderRadius: "8px",
-        mt: 2,
-      }}
-    >
+    <StyledTableContainer>
       <Table>
         <TableHead>
-          <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-            <TableCell padding="checkbox">
-              <Checkbox
+          <StyledTableHeaderRow>
+            <StyledHeaderTableCell padding="checkbox">
+              <StyledTableCheckbox
                 indeterminate={isIndeterminate}
                 checked={isAllSelected}
                 onChange={onSelectAll}
-                sx={{
-                  color: "primary.main",
-                  "&.Mui-checked": {
-                    color: "primary.main",
-                  },
-                }}
               />
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Business Name
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Number of Employees
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Phone Number
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Email Address
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Client Type
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Status
-            </TableCell>
-            <TableCell sx={{ fontFamily: "Keep Calm Medium", fontWeight: 600 }}>
-              Action
-            </TableCell>
-          </TableRow>
+            </StyledHeaderTableCell>
+            <StyledHeaderTableCell>Business Name</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Number of Employees</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Phone Number</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Email Address</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Client Type</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Status</StyledHeaderTableCell>
+            <StyledActionTableCell>Action</StyledActionTableCell>
+          </StyledTableHeaderRow>
         </TableHead>
         <TableBody>
           {clients.map((client) => (
-            <TableRow
-              key={client.id}
-              hover
-              sx={{
-                "&:hover": { backgroundColor: "#f9f9f9" },
-                borderBottom: "1px solid #e0e0e0",
-              }}
-            >
-              <TableCell padding="checkbox">
-                <Checkbox
+            <StyledTableBodyRow key={client.id} hover>
+              <StyledHeaderTableCell padding="checkbox">
+                <StyledTableCheckbox
                   checked={selectedClients.includes(client.id)}
                   onChange={() => onSelectClient(client.id)}
-                  sx={{
-                    color: "primary.main",
-                    "&.Mui-checked": {
-                      color: "primary.main",
-                    },
-                  }}
                 />
-              </TableCell>
-              <TableCell sx={{ fontFamily: "Keep Calm Book" }}>
-                {client.businessName}
-              </TableCell>
-              <TableCell sx={{ fontFamily: "Keep Calm Book" }}>
+              </StyledHeaderTableCell>
+              <StyledBodyTableCell>{client.businessName}</StyledBodyTableCell>
+              <StyledBodyTableCell>
                 {client.numberOfEmployees}
-              </TableCell>
-              <TableCell sx={{ fontFamily: "Keep Calm Book" }}>
-                {client.phoneNumber}
-              </TableCell>
-              <TableCell sx={{ fontFamily: "Keep Calm Book" }}>
-                {client.emailAddress}
-              </TableCell>
-              <TableCell sx={{ fontFamily: "Keep Calm Book" }}>
-                {client.clientType}
-              </TableCell>
-              <TableCell>
-                <Chip
+              </StyledBodyTableCell>
+              <StyledBodyTableCell>{client.phoneNumber}</StyledBodyTableCell>
+              <StyledBodyTableCell>{client.emailAddress}</StyledBodyTableCell>
+              <StyledBodyTableCell>{client.clientType}</StyledBodyTableCell>
+              <StyledHeaderTableCell>
+                <StyledStatusChip
                   label={client.status}
                   size="small"
-                  sx={{
-                    backgroundColor:
-                      client.status === "Active" ? "#e8f5e8" : "#ffeaea",
-                    color: client.status === "Active" ? "#2e7d32" : "#d32f2f",
-                    fontFamily: "Keep Calm Book",
-                    fontSize: "12px",
-                    fontWeight: 500,
-                  }}
+                  status={client.status}
                 />
-              </TableCell>
-              <TableCell>
-                <IconButton
+              </StyledHeaderTableCell>
+              <StyledActionTableCell>
+                <StyledActionIconButton
                   size="small"
                   onClick={() => onClientAction?.(client.id)}
-                  sx={{ color: "action.active" }}
                 >
-                  <MoreVertIcon />
-                </IconButton>
-              </TableCell>
-            </TableRow>
+                  <MoreHorizIcon />
+                </StyledActionIconButton>
+              </StyledActionTableCell>
+            </StyledTableBodyRow>
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </StyledTableContainer>
   );
 };
 

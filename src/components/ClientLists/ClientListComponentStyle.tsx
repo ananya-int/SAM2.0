@@ -1,5 +1,15 @@
 import { styled } from "@mui/material/styles";
-import { Box, TextField, Button } from "@mui/material";
+import {
+  Box,
+  TextField,
+  Button,
+  TableContainer,
+  TableRow,
+  TableCell,
+  Checkbox,
+  Chip,
+  IconButton,
+} from "@mui/material";
 
 // SearchBar Container
 export const SearchBarContainer = styled(Box)(() => ({
@@ -165,3 +175,107 @@ export const addIconStyles = {
   fontSize: "16px",
   color: "white",
 };
+
+// ============ ClientTable Styles ============
+
+// Table Container
+export const StyledTableContainer = styled(TableContainer)(() => ({
+  boxShadow: "none",
+  border: "1px solid #e0e0e0",
+  borderRadius: "8px",
+  marginTop: "16px",
+}));
+
+// Table Header Row
+export const StyledTableHeaderRow = styled(TableRow)(() => ({
+  backgroundColor: "#f5f5f5",
+}));
+
+// Table Body Row
+export const StyledTableBodyRow = styled(TableRow)(() => ({
+  "&:hover": {
+    backgroundColor: "#f9f9f9",
+  },
+  borderBottom: "1px solid #e0e0e0",
+}));
+
+// Header Table Cell
+export const StyledHeaderTableCell = styled(TableCell)(() => ({
+  fontFamily: "Keep Calm Medium",
+  fontWeight: 500,
+}));
+
+// Body Table Cell
+export const StyledBodyTableCell = styled(TableCell)(() => ({
+  fontFamily: "Keep Calm Book",
+}));
+
+// Action Table Cell (for last column - centered)
+export const StyledActionTableCell = styled(TableCell)(() => ({
+  fontFamily: "Keep Calm Medium",
+  fontWeight: 500,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+
+// Table Checkbox
+export const StyledTableCheckbox = styled(Checkbox)(() => ({
+  color: "#AED137",
+  "&.Mui-checked": {
+    color: "#AED137",
+  },
+}));
+
+// Status Chip
+export const StyledStatusChip = styled(Chip)<{ status: "Active" | "Inactive" }>(
+  ({ status }) => ({
+    backgroundColor: status === "Active" ? "#416100" : "#416100",
+    color: status === "Active" ? "#ffffff" : "#ffffff",
+    fontFamily: "Keep Calm Book",
+    fontSize: "12px",
+    fontWeight: 500,
+    padding: "16px 4px",
+    borderRadius: "4px",
+    cursor: "pointer",
+    "&:hover": {
+      backgroundColor: status === "Active" ? "#0F2838" : "#0F2838",
+      color: status === "Active" ? "#ffffff" : "#ffffff",
+    },
+    "&:active": {
+      backgroundColor: status === "Active" ? "#0F2838" : "#0F2838",
+      color: status === "Active" ? "#ffffff" : "#ffffff",
+    },
+    "&:focus": {
+      outlineOffset: "2px",
+      outline: "1px solid #416100",
+    },
+  })
+);
+
+// Action IconButton
+export const StyledActionIconButton = styled(IconButton)(() => ({
+  color: "#0F2838",
+  backgroundColor: "#ffffff",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  alignSelf: "center",
+  width: "30px",
+  height: "30px",
+  borderRadius: "8px",
+  border: "1px solid #989898",
+  "&:hover": {
+    color: "#0F2838",
+    backgroundColor: "#ffffff",
+  },
+  "&:active": {
+    color: "#0F2838",
+    backgroundColor: "#ffffff",
+  },
+  "&:focus": {
+    outlineOffset: "2px",
+    outline: "1px solid #0F2838",
+    backgroundColor: "#ffffff",
+  },
+}));
