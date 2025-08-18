@@ -1,0 +1,23 @@
+.form-row-left-field {
+  max-width: 40%;
+  margin-right: 0;
+  width: 40%;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.width-50 {
+  width: 50%;
+}
+
+.width-100 {
+  width: 100%;
+}
+.ContentWrapper {
+  display: flex;
+}
+.main {
+  width: 100%;
+}

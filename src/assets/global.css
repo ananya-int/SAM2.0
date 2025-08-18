@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Keep Calm';
+  src: url('fonts/KeepCalmHeavyItalic.woff2') format('woff2'),
+    url('fonts/KeepCalmHeavyItalic.woff') format('woff');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm';
+  src: url('fonts/KeepCalmHeavy.woff2') format('woff2'),
+    url('fonts/KeepCalmHeavy.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm';
+  src: url('fonts/KeepCalmLight.woff2') format('woff2'),
+    url('fonts/KeepCalmLight.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm Book';
+  src: url('fonts/KeepCalmBook.woff2') format('woff2'),
+    url('fonts/KeepCalmBook.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm';
+  src: url('fonts/KeepCalmLightItalic.woff2') format('woff2'),
+    url('fonts/KeepCalmLightItalic.woff') format('woff');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm Book';
+  src: url('fonts/KeepCalmBookItalic.woff2') format('woff2'),
+    url('fonts/KeepCalmBookItalic.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm';
+  src: url('fonts/KeepCalmMediumItalic.woff2') format('woff2'),
+    url('fonts/KeepCalmMediumItalic.woff') format('woff');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Keep Calm Medium';
+  src: url('fonts/KeepCalmMedium.woff2') format('woff2'),
+    url('fonts/KeepCalmMedium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+p {
+  margin: 2;
+}
