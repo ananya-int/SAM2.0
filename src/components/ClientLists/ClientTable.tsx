@@ -59,7 +59,7 @@ const ClientTable: React.FC<ClientTableProps> = ({
             <StyledHeaderTableCell>Number of Employees</StyledHeaderTableCell>
             <StyledHeaderTableCell>Phone Number</StyledHeaderTableCell>
             <StyledHeaderTableCell>Email Address</StyledHeaderTableCell>
-            <StyledHeaderTableCell>Client Type</StyledHeaderTableCell>
+            <StyledHeaderTableCell>Company Type</StyledHeaderTableCell>
             <StyledHeaderTableCell>Status</StyledHeaderTableCell>
             <StyledActionTableCell>Action</StyledActionTableCell>
           </StyledTableHeaderRow>

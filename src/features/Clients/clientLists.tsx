@@ -142,7 +142,7 @@ const ClientLists = () => {
   return (
     <ContentWrapper>
       <ClientContainer>
-        <Title>Clients</Title>
+        <Title>Companies</Title>
         <BorderLine />
         <HeaderSection>
           <SearchSection>

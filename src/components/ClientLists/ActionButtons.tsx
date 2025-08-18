@@ -40,7 +40,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
         onClick={onAddNewClient}
         selected={false}
       >
-        Add New Client
+        Add New Company
       </AddNewClientButton>
     </ActionButtonsContainer>
   );
