@@ -183,6 +183,12 @@ declare global {
     NameEFAP: string;
     otherHelpfulInformation: string;
   }
+
+  interface getAllCompanyListResponse {
+    statusCode: number;
+    message: string;
+    companyData: CompanyModel[];
+  }
 }
 
 export {};

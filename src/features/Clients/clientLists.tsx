@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ContentWrapper from "../../components/ContentWrapper";
 import {
   ClientContainer,
@@ -13,112 +13,95 @@ import ActionButtons from "../../components/ClientLists/ActionButtons";
 import ClientTable, {
   ClientData,
 } from "../../components/ClientLists/ClientTable";
+import { getAllCompanyList } from "../../services/company/Company.service";
 
-// Sample data - replace with your actual data source
-const sampleClients: ClientData[] = [
-  {
-    id: "1",
-    businessName: "Same Care Health",
-    numberOfEmployees: 2500,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Reseller & Employer",
-    status: "Active",
-  },
-  {
-    id: "2",
-    businessName: "Posure Clinic",
-    numberOfEmployees: 15,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Reseller",
-    status: "Active",
-  },
-  {
-    id: "3",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "4",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "5",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "6",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "7",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "8",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "9",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-  {
-    id: "10",
-    businessName: "Atmos Trucking Co.",
-    numberOfEmployees: 50,
-    phoneNumber: "+1(647)-963-6181",
-    emailAddress: "testmail@gmail.com",
-    clientType: "Employer",
-    status: "Active",
-  },
-];
+// Function to transform company data to client data format
+const transformCompanyToClient = (company: CompanyModel): ClientData => {
+  // Get the first contact if available
+  const firstContact =
+    company.contacts && company.contacts.length > 0
+      ? (company.contacts[0] as {
+          phone?: string;
+          cellularPhone?: string;
+          emailAddress?: string;
+          email?: string;
+        })
+      : null;
+
+  return {
+    id: company.companyId || "N/A",
+    businessName: company.companyName || "N/A",
+    numberOfEmployees: company.numberOfEmployees || 0,
+    phoneNumber: firstContact?.phone || firstContact?.cellularPhone || "N/A",
+    emailAddress: firstContact?.emailAddress || firstContact?.email || "N/A",
+    clientType: company.organizationType || "N/A",
+    status: company.active ? "Active" : "Inactive",
+  };
+};
 
 const ClientLists = () => {
   const [searchValue, setSearchValue] = useState("");
   const [selectedClients, setSelectedClients] = useState<string[]>([]);
-  const [clients] = useState<ClientData[]>(sampleClients);
+  const [clients, setClients] = useState<ClientData[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fetch companies from API on component mount
+  useEffect(() => {
+    const fetchCompanies = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const response = await getAllCompanyList();
+        // console.log("getAllCompanyList API Response:", response);
+        // console.log("Response type:", typeof response);
+        // console.log("Response keys:", Object.keys(response || {}));
+        // console.log("CompanyData:", response?.companyData);
+        // console.log("CompanyData type:", typeof response?.companyData);
+        // console.log("CompanyData length:", response?.companyData?.length);
+
+        if (
+          response &&
+          response.statusCode === 200 &&
+          response.companyData &&
+          Array.isArray(response.companyData)
+        ) {
+          // console.log("All conditions passed, transforming data...");
+          // Transform company data to client data format
+          const transformedClients = response.companyData.map(
+            transformCompanyToClient
+          );
+          setClients(transformedClients);
+          // console.log("Transformed Clients Data:", transformedClients);
+        } else {
+          const errorMessage = response?.message || "Failed to fetch companies";
+          console.error("API Response Error:", {
+            statusCode: response?.statusCode,
+            message: response?.message,
+            hasCompanyData: !!response?.companyData,
+            isArray: Array.isArray(response?.companyData),
+          });
+          setError(errorMessage);
+          setClients([]);
+        }
+      } catch (error) {
+        console.error("Error calling getAllCompanyList API:", error);
+        setError("Failed to fetch companies. Please try again.");
+        setClients([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchCompanies();
+  }, []);
 
   // Filter clients based on search value
   const filteredClients = clients.filter(
     (client) =>
-      client.businessName.toLowerCase().includes(searchValue.toLowerCase()) ||
-      client.emailAddress.toLowerCase().includes(searchValue.toLowerCase()) ||
-      client.clientType.toLowerCase().includes(searchValue.toLowerCase())
+      client.businessName?.toLowerCase().includes(searchValue.toLowerCase()) ||
+      client.emailAddress?.toLowerCase().includes(searchValue.toLowerCase()) ||
+      client.clientType?.toLowerCase().includes(searchValue.toLowerCase())
   );
 
   const handleSearchChange = (value: string) => {
@@ -176,15 +159,32 @@ const ClientLists = () => {
           />
         </HeaderSection>
 
-        <TableSection>
-          <ClientTable
-            clients={filteredClients}
-            selectedClients={selectedClients}
-            onSelectClient={handleSelectClient}
-            onSelectAll={handleSelectAll}
-            onClientAction={handleClientAction}
-          />
-        </TableSection>
+        {/* Loading State */}
+        {isLoading && (
+          <div style={{ textAlign: "center", padding: "20px" }}>
+            <p>Loading companies...</p>
+          </div>
+        )}
+
+        {/* Error State */}
+        {error && (
+          <div style={{ textAlign: "center", padding: "20px", color: "red" }}>
+            <p>Error: {error}</p>
+          </div>
+        )}
+
+        {/* Client Table */}
+        {!isLoading && !error && (
+          <TableSection>
+            <ClientTable
+              clients={filteredClients}
+              selectedClients={selectedClients}
+              onSelectClient={handleSelectClient}
+              onSelectAll={handleSelectAll}
+              onClientAction={handleClientAction}
+            />
+          </TableSection>
+        )}
       </ClientContainer>
     </ContentWrapper>
   );
