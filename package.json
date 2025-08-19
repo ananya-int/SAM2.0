@@ -2,6 +2,10 @@
   "name": "sam-web-project-v2",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=9.0.0"
+  },
   "dependencies": {
     "@babel/core": "^7.28.0",
     "@emotion/react": "^11.14.0",
